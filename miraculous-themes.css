@@ -1,0 +1,121 @@
+/* MiraFriends 5.0 — temas fixos derivados das cores dos 19 símbolos originais.
+   Modo escuro usa tons profundos/intensos; modo claro usa variações pastel da mesma paleta.
+   A seleção nunca depende do wallpaper, do ícone da interface ou da imagem do Kwami. */
+#app-shell,
+body[data-miraculous] {
+  --mf-accent:#8040e0;
+  --mf-accent-deep:#201040;
+  --mf-accent-soft:rgba(128,64,224,.16);
+  --mf-accent-glow:rgba(128,64,224,.24);
+  --purple:var(--mf-accent);
+  --pink:var(--mf-accent);
+  --mf-border-strong:rgba(128,64,224,.28);
+}
+/* Paletas escuras, amostradas dos símbolos fornecidos. */
+#app-shell[data-miraculous="joaninha"],body[data-miraculous="joaninha"]{--mf-accent:#f02020;--mf-accent-deep:#600000;--mf-accent-soft:rgba(240,32,32,.17);--mf-accent-glow:rgba(240,32,32,.25)}
+#app-shell[data-miraculous="gato"],body[data-miraculous="gato"]{--mf-accent:#90d020;--mf-accent-deep:#203800;--mf-accent-soft:rgba(144,208,32,.16);--mf-accent-glow:rgba(144,208,32,.22)}
+#app-shell[data-miraculous="raposa"],body[data-miraculous="raposa"]{--mf-accent:#f06000;--mf-accent-deep:#902000;--mf-accent-soft:rgba(240,96,0,.16);--mf-accent-glow:rgba(240,96,0,.23)}
+#app-shell[data-miraculous="tartaruga"],body[data-miraculous="tartaruga"]{--mf-accent:#00f010;--mf-accent-deep:#08702a;--mf-accent-soft:rgba(0,240,16,.14);--mf-accent-glow:rgba(0,240,16,.2)}
+#app-shell[data-miraculous="abelha"],body[data-miraculous="abelha"]{--mf-accent:#e0d020;--mf-accent-deep:#665800;--mf-accent-soft:rgba(224,208,32,.16);--mf-accent-glow:rgba(224,208,32,.2)}
+#app-shell[data-miraculous="borboleta"],body[data-miraculous="borboleta"]{--mf-accent:#8040e0;--mf-accent-deep:#201040;--mf-accent-soft:rgba(128,64,224,.16);--mf-accent-glow:rgba(128,64,224,.24)}
+#app-shell[data-miraculous="pavao"],body[data-miraculous="pavao"]{--mf-accent:#1060d0;--mf-accent-deep:#002070;--mf-accent-soft:rgba(16,96,208,.17);--mf-accent-glow:rgba(16,96,208,.23)}
+#app-shell[data-miraculous="serpente"],body[data-miraculous="serpente"]{--mf-accent:#40d0c0;--mf-accent-deep:#107060;--mf-accent-soft:rgba(64,208,192,.16);--mf-accent-glow:rgba(64,208,192,.22)}
+#app-shell[data-miraculous="dragao"],body[data-miraculous="dragao"]{--mf-accent:#e01020;--mf-accent-deep:#701010;--mf-accent-soft:rgba(224,16,32,.16);--mf-accent-glow:rgba(224,16,32,.22)}
+#app-shell[data-miraculous="cavalo"],body[data-miraculous="cavalo"]{--mf-accent:#b08080;--mf-accent-deep:#503030;--mf-accent-soft:rgba(176,128,128,.18);--mf-accent-glow:rgba(176,128,128,.22)}
+#app-shell[data-miraculous="coelho"],body[data-miraculous="coelho"]{--mf-accent:#40b0d0;--mf-accent-deep:#0060c0;--mf-accent-soft:rgba(64,176,208,.16);--mf-accent-glow:rgba(64,176,208,.22)}
+#app-shell[data-miraculous="rato"],body[data-miraculous="rato"]{--mf-accent:#b0b0b0;--mf-accent-deep:#404040;--mf-accent-soft:rgba(176,176,176,.15);--mf-accent-glow:rgba(176,176,176,.2)}
+#app-shell[data-miraculous="boi"],body[data-miraculous="boi"]{--mf-accent:#1030a0;--mf-accent-deep:#000030;--mf-accent-soft:rgba(16,48,160,.2);--mf-accent-glow:rgba(16,48,160,.24)}
+#app-shell[data-miraculous="tigre"],body[data-miraculous="tigre"]{--mf-accent:#b02060;--mf-accent-deep:#700030;--mf-accent-soft:rgba(176,32,96,.17);--mf-accent-glow:rgba(176,32,96,.23)}
+#app-shell[data-miraculous="porco"],body[data-miraculous="porco"]{--mf-accent:#f070b0;--mf-accent-deep:#a03070;--mf-accent-soft:rgba(240,112,176,.17);--mf-accent-glow:rgba(240,112,176,.23)}
+#app-shell[data-miraculous="cao"],body[data-miraculous="cao"]{--mf-accent:#f09050;--mf-accent-deep:#703010;--mf-accent-soft:rgba(240,144,80,.17);--mf-accent-glow:rgba(240,144,80,.22)}
+#app-shell[data-miraculous="galo"],body[data-miraculous="galo"]{--mf-accent:#f0a020;--mf-accent-deep:#800d08;--mf-accent-soft:rgba(240,160,32,.17);--mf-accent-glow:rgba(240,160,32,.22)}
+#app-shell[data-miraculous="cabra"],body[data-miraculous="cabra"]{--mf-accent:#d0d0d0;--mf-accent-deep:#303030;--mf-accent-soft:rgba(208,208,208,.15);--mf-accent-glow:rgba(208,208,208,.2)}
+#app-shell[data-miraculous="macaco"],body[data-miraculous="macaco"]{--mf-accent:#e0a040;--mf-accent-deep:#805020;--mf-accent-soft:rgba(224,160,64,.17);--mf-accent-glow:rgba(224,160,64,.22)}
+
+/* Versões claras: pastel, mantendo a família cromática original de cada símbolo. */
+html[data-theme="light"] #app-shell[data-miraculous="joaninha"],html[data-theme="light"] body[data-miraculous="joaninha"]{--mf-accent:#e9a4aa;--mf-accent-deep:#8b3038;--mf-accent-soft:rgba(233,164,170,.2);--mf-accent-glow:rgba(233,164,170,.18)}
+html[data-theme="light"] #app-shell[data-miraculous="gato"],html[data-theme="light"] body[data-miraculous="gato"]{--mf-accent:#cde5a2;--mf-accent-deep:#52751c;--mf-accent-soft:rgba(205,229,162,.25);--mf-accent-glow:rgba(205,229,162,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="raposa"],html[data-theme="light"] body[data-miraculous="raposa"]{--mf-accent:#f1c49f;--mf-accent-deep:#9a4a17;--mf-accent-soft:rgba(241,196,159,.24);--mf-accent-glow:rgba(241,196,159,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="tartaruga"],html[data-theme="light"] body[data-miraculous="tartaruga"]{--mf-accent:#c5ebcb;--mf-accent-deep:#287548;--mf-accent-soft:rgba(197,235,203,.25);--mf-accent-glow:rgba(197,235,203,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="abelha"],html[data-theme="light"] body[data-miraculous="abelha"]{--mf-accent:#f1e7a6;--mf-accent-deep:#78650b;--mf-accent-soft:rgba(241,231,166,.25);--mf-accent-glow:rgba(241,231,166,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="borboleta"],html[data-theme="light"] body[data-miraculous="borboleta"]{--mf-accent:#d8c4f1;--mf-accent-deep:#6842a0;--mf-accent-soft:rgba(216,196,241,.25);--mf-accent-glow:rgba(216,196,241,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="pavao"],html[data-theme="light"] body[data-miraculous="pavao"]{--mf-accent:#c4d8f2;--mf-accent-deep:#24599b;--mf-accent-soft:rgba(196,216,242,.25);--mf-accent-glow:rgba(196,216,242,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="serpente"],html[data-theme="light"] body[data-miraculous="serpente"]{--mf-accent:#c4eae4;--mf-accent-deep:#26796f;--mf-accent-soft:rgba(196,234,228,.25);--mf-accent-glow:rgba(196,234,228,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="dragao"],html[data-theme="light"] body[data-miraculous="dragao"]{--mf-accent:#f0bfc3;--mf-accent-deep:#96333a;--mf-accent-soft:rgba(240,191,195,.25);--mf-accent-glow:rgba(240,191,195,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="cavalo"],html[data-theme="light"] body[data-miraculous="cavalo"]{--mf-accent:#e7d2d2;--mf-accent-deep:#765050;--mf-accent-soft:rgba(231,210,210,.25);--mf-accent-glow:rgba(231,210,210,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="coelho"],html[data-theme="light"] body[data-miraculous="coelho"]{--mf-accent:#c6e2f0;--mf-accent-deep:#276a99;--mf-accent-soft:rgba(198,226,240,.25);--mf-accent-glow:rgba(198,226,240,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="rato"],html[data-theme="light"] body[data-miraculous="rato"]{--mf-accent:#e1e1e1;--mf-accent-deep:#525252;--mf-accent-soft:rgba(225,225,225,.3);--mf-accent-glow:rgba(225,225,225,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="boi"],html[data-theme="light"] body[data-miraculous="boi"]{--mf-accent:#c8d0e9;--mf-accent-deep:#273c79;--mf-accent-soft:rgba(200,208,233,.25);--mf-accent-glow:rgba(200,208,233,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="tigre"],html[data-theme="light"] body[data-miraculous="tigre"]{--mf-accent:#efc4d6;--mf-accent-deep:#873454;--mf-accent-soft:rgba(239,196,214,.25);--mf-accent-glow:rgba(239,196,214,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="porco"],html[data-theme="light"] body[data-miraculous="porco"]{--mf-accent:#f5d2e4;--mf-accent-deep:#a64a7a;--mf-accent-soft:rgba(245,210,228,.25);--mf-accent-glow:rgba(245,210,228,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="cao"],html[data-theme="light"] body[data-miraculous="cao"]{--mf-accent:#f2d3bc;--mf-accent-deep:#90552d;--mf-accent-soft:rgba(242,211,188,.25);--mf-accent-glow:rgba(242,211,188,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="galo"],html[data-theme="light"] body[data-miraculous="galo"]{--mf-accent:#f2d1a0;--mf-accent-deep:#9a3b26;--mf-accent-soft:rgba(242,209,160,.25);--mf-accent-glow:rgba(242,209,160,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="cabra"],html[data-theme="light"] body[data-miraculous="cabra"]{--mf-accent:#dedede;--mf-accent-deep:#444;--mf-accent-soft:rgba(222,222,222,.3);--mf-accent-glow:rgba(222,222,222,.2)}
+html[data-theme="light"] #app-shell[data-miraculous="macaco"],html[data-theme="light"] body[data-miraculous="macaco"]{--mf-accent:#f0ddb9;--mf-accent-deep:#815a26;--mf-accent-soft:rgba(240,221,185,.25);--mf-accent-glow:rgba(240,221,185,.2)}
+
+/* Aplicação coerente dos tokens na interface principal e no MiraDM independente. */
+#app-shell[data-miraculous] .section-kicker,#app-shell[data-miraculous] .welcome-kicker,#app-shell[data-miraculous] .person-miraculous{color:var(--mf-accent)!important}
+#app-shell[data-miraculous] .nav-link.active{background:linear-gradient(100deg,var(--mf-accent-soft),transparent);box-shadow:inset 2px 0 var(--mf-accent),inset 0 0 0 1px var(--mf-border-strong)}
+#app-shell[data-miraculous] .button-primary,#app-shell[data-miraculous] .auth-switch button.active{background:linear-gradient(110deg,var(--mf-accent-deep),var(--mf-accent));border-color:var(--mf-border-strong)}
+#app-shell[data-miraculous] .button-primary{box-shadow:0 8px 24px var(--mf-accent-glow),inset 0 1px rgba(255,255,255,.2)}
+#app-shell[data-miraculous] .top-search:focus-within,#app-shell[data-miraculous] input:focus,#app-shell[data-miraculous] textarea:focus{border-color:var(--mf-accent);box-shadow:0 0 0 3px var(--mf-accent-soft)}
+#app-shell[data-miraculous] .icon-button b,#app-shell[data-miraculous] .notification-count{background:var(--mf-accent);color:#161616}
+#app-shell[data-miraculous] .profile-avatar,#app-shell[data-miraculous] .top-avatar{border-color:var(--mf-accent);box-shadow:0 0 0 3px var(--mf-accent-soft)}
+#app-shell[data-miraculous] .person-card,#app-shell[data-miraculous] .friend-card,#app-shell[data-miraculous] .notification-item{border-color:var(--mf-border-strong)}
+.official-account-badge{display:inline-flex;align-items:center;gap:5px;margin-left:5px;padding:3px 8px;border:1px solid rgba(239,199,111,.42);border-radius:999px;background:linear-gradient(110deg,rgba(239,199,111,.16),rgba(255,255,255,.04));color:#f2d18a;font-size:9px;font-weight:900;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}
+.friend-state-pill{display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;border:1px solid var(--mf-border-strong);border-radius:10px;background:var(--mf-accent-soft);color:var(--mf-accent);font-size:11px;font-weight:800}
+.person-card-actions [data-friend-request],.person-card-actions [data-friend-accept]{border:1px solid var(--mf-border-strong);background:var(--mf-accent-soft);color:var(--mf-accent);font-weight:850}
+
+body[data-miraculous] .app{--violet:var(--mf-accent);--cyan:var(--mf-accent);--line:rgba(128,64,224,.28)}
+body[data-miraculous] .app .primary,body[data-miraculous] .app .send-button{background:linear-gradient(110deg,var(--mf-accent-deep),var(--mf-accent));border-color:var(--mf-border-strong);color:#fff;box-shadow:0 8px 24px var(--mf-accent-glow)}
+body[data-miraculous] .app .conversation-item:hover,body[data-miraculous] .app .conversation-item.active,body[data-miraculous] .app .user-result:hover{border-color:var(--mf-border-strong);background:var(--mf-accent-soft)}
+body[data-miraculous] .app .eyebrow,body[data-miraculous] .app .call-kicker{color:var(--mf-accent)}
+html[data-theme="light"] body[data-miraculous] .app{color:#292534}
+html[data-theme="light"] body[data-miraculous] .app .inbox,html[data-theme="light"] body[data-miraculous] .app .chat,html[data-theme="light"] body[data-miraculous] .app .chat-header,html[data-theme="light"] body[data-miraculous] .app .chat-messages{background:#fff;color:#292534}
+html[data-theme="light"] body[data-miraculous] .app .conversation-item,html[data-theme="light"] body[data-miraculous] .app .user-result{color:#292534}
+html[data-theme="light"] body[data-miraculous] .app .message:not(.mine){background:#f2f1f5;color:#292534}
+html[data-theme="light"] body[data-miraculous] .app .message.mine{background:var(--mf-accent-soft);color:#292534}
+@media(prefers-reduced-motion:reduce){#app-shell[data-miraculous] *,body[data-miraculous] .app *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.friend-lock-note{padding:13px 15px;border:1px solid var(--mf-border-strong);border-radius:12px;background:var(--mf-accent-soft);color:var(--mf-accent);font-size:12px;line-height:1.6}
+.post-menu-locked{display:inline-grid;place-items:center;min-width:34px;min-height:34px;color:var(--mf-accent);opacity:.75}
+
+/* Tokens de contorno sem color-mix(), para WebViews Android mais antigos. */
+#app-shell[data-miraculous="joaninha"],body[data-miraculous="joaninha"]{--mf-border-strong:rgba(240,32,32,.32)}
+#app-shell[data-miraculous="gato"],body[data-miraculous="gato"]{--mf-border-strong:rgba(144,208,32,.32)}
+#app-shell[data-miraculous="raposa"],body[data-miraculous="raposa"]{--mf-border-strong:rgba(240,96,0,.32)}
+#app-shell[data-miraculous="tartaruga"],body[data-miraculous="tartaruga"]{--mf-border-strong:rgba(0,240,16,.28)}
+#app-shell[data-miraculous="abelha"],body[data-miraculous="abelha"]{--mf-border-strong:rgba(224,208,32,.32)}
+#app-shell[data-miraculous="borboleta"],body[data-miraculous="borboleta"]{--mf-border-strong:rgba(128,64,224,.32)}
+#app-shell[data-miraculous="pavao"],body[data-miraculous="pavao"]{--mf-border-strong:rgba(16,96,208,.32)}
+#app-shell[data-miraculous="serpente"],body[data-miraculous="serpente"]{--mf-border-strong:rgba(64,208,192,.32)}
+#app-shell[data-miraculous="dragao"],body[data-miraculous="dragao"]{--mf-border-strong:rgba(224,16,32,.32)}
+#app-shell[data-miraculous="cavalo"],body[data-miraculous="cavalo"]{--mf-border-strong:rgba(176,128,128,.32)}
+#app-shell[data-miraculous="coelho"],body[data-miraculous="coelho"]{--mf-border-strong:rgba(64,176,208,.32)}
+#app-shell[data-miraculous="rato"],body[data-miraculous="rato"]{--mf-border-strong:rgba(176,176,176,.32)}
+#app-shell[data-miraculous="boi"],body[data-miraculous="boi"]{--mf-border-strong:rgba(16,48,160,.32)}
+#app-shell[data-miraculous="tigre"],body[data-miraculous="tigre"]{--mf-border-strong:rgba(176,32,96,.32)}
+#app-shell[data-miraculous="porco"],body[data-miraculous="porco"]{--mf-border-strong:rgba(240,112,176,.32)}
+#app-shell[data-miraculous="cao"],body[data-miraculous="cao"]{--mf-border-strong:rgba(240,144,80,.32)}
+#app-shell[data-miraculous="galo"],body[data-miraculous="galo"]{--mf-border-strong:rgba(240,160,32,.32)}
+#app-shell[data-miraculous="cabra"],body[data-miraculous="cabra"]{--mf-border-strong:rgba(208,208,208,.32)}
+#app-shell[data-miraculous="macaco"],body[data-miraculous="macaco"]{--mf-border-strong:rgba(224,160,64,.32)}
+html[data-theme="light"] #app-shell[data-miraculous="joaninha"],html[data-theme="light"] body[data-miraculous="joaninha"]{--mf-border-strong:rgba(233,164,170,.48)}
+html[data-theme="light"] #app-shell[data-miraculous="gato"],html[data-theme="light"] body[data-miraculous="gato"]{--mf-border-strong:rgba(205,229,162,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="raposa"],html[data-theme="light"] body[data-miraculous="raposa"]{--mf-border-strong:rgba(241,196,159,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="tartaruga"],html[data-theme="light"] body[data-miraculous="tartaruga"]{--mf-border-strong:rgba(197,235,203,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="abelha"],html[data-theme="light"] body[data-miraculous="abelha"]{--mf-border-strong:rgba(241,231,166,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="borboleta"],html[data-theme="light"] body[data-miraculous="borboleta"]{--mf-border-strong:rgba(216,196,241,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="pavao"],html[data-theme="light"] body[data-miraculous="pavao"]{--mf-border-strong:rgba(196,216,242,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="serpente"],html[data-theme="light"] body[data-miraculous="serpente"]{--mf-border-strong:rgba(196,234,228,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="dragao"],html[data-theme="light"] body[data-miraculous="dragao"]{--mf-border-strong:rgba(240,191,195,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="cavalo"],html[data-theme="light"] body[data-miraculous="cavalo"]{--mf-border-strong:rgba(231,210,210,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="coelho"],html[data-theme="light"] body[data-miraculous="coelho"]{--mf-border-strong:rgba(198,226,240,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="rato"],html[data-theme="light"] body[data-miraculous="rato"]{--mf-border-strong:rgba(225,225,225,.6)}
+html[data-theme="light"] #app-shell[data-miraculous="boi"],html[data-theme="light"] body[data-miraculous="boi"]{--mf-border-strong:rgba(200,208,233,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="tigre"],html[data-theme="light"] body[data-miraculous="tigre"]{--mf-border-strong:rgba(239,196,214,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="porco"],html[data-theme="light"] body[data-miraculous="porco"]{--mf-border-strong:rgba(245,210,228,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="cao"],html[data-theme="light"] body[data-miraculous="cao"]{--mf-border-strong:rgba(242,211,188,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="galo"],html[data-theme="light"] body[data-miraculous="galo"]{--mf-border-strong:rgba(242,209,160,.52)}
+html[data-theme="light"] #app-shell[data-miraculous="cabra"],html[data-theme="light"] body[data-miraculous="cabra"]{--mf-border-strong:rgba(222,222,222,.6)}
+html[data-theme="light"] #app-shell[data-miraculous="macaco"],html[data-theme="light"] body[data-miraculous="macaco"]{--mf-border-strong:rgba(240,221,185,.52)}

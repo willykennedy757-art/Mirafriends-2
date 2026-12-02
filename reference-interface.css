@@ -1,0 +1,396 @@
+/* MiraFriends 5.0.2 — Reference Interface Layer
+   Reorganiza a apresentação visual sem alterar endpoints, modelos ou sistemas existentes.
+   As cores e artes continuam vindo do Miraculous selecionado. */
+
+#app-shell{
+  --mf-ui-page:#131d26;
+  --mf-ui-surface:#1c2a34;
+  --mf-ui-surface-2:#22333e;
+  --mf-ui-surface-3:#293b47;
+  --mf-ui-ink:#f4f8fb;
+  --mf-ui-muted:#aab9c1;
+  --mf-ui-line:rgba(225,239,245,.12);
+  --mf-ui-shadow:0 12px 34px rgba(0,0,0,.2);
+  --mf-ui-header:rgba(24,42,53,.96);
+  --mf-ui-soft:var(--mf-accent-soft);
+  --mf-ui-radius:17px;
+  color:var(--mf-ui-ink);
+  background:transparent;
+  isolation:isolate;
+}
+html[data-theme="light"] #app-shell{
+  --mf-ui-page:#edf3f4;
+  --mf-ui-surface:#ffffff;
+  --mf-ui-surface-2:#f4f8f8;
+  --mf-ui-surface-3:#e8f0f1;
+  --mf-ui-ink:#26343a;
+  --mf-ui-muted:#687a80;
+  --mf-ui-line:rgba(36,66,75,.13);
+  --mf-ui-shadow:0 10px 26px rgba(38,67,74,.09);
+  --mf-ui-header:rgba(255,255,255,.96);
+}
+#app-shell::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(135deg,rgba(15,27,35,.91),rgba(16,29,38,.96)),var(--mf-current-wallpaper,none);
+  background-size:cover,cover;background-position:center,center;opacity:.96;
+}
+html[data-theme="light"] #app-shell::before{
+  background-image:linear-gradient(135deg,rgba(238,245,246,.92),rgba(244,248,248,.96)),var(--mf-current-wallpaper,none);
+}
+#app-shell button,#app-shell input,#app-shell textarea,#app-shell select{font-family:inherit}
+#app-shell .topbar{
+  height:68px;padding:0 max(18px,calc((100vw - 1380px)/2));gap:18px;
+  background:var(--mf-ui-header);border-bottom:1px solid var(--mf-ui-line);
+  box-shadow:0 5px 24px rgba(0,0,0,.12);backdrop-filter:blur(18px);
+}
+#app-shell .brand-lockup{gap:9px}
+#app-shell .brand-symbol{width:40px;height:40px;border-radius:13px;background:var(--mf-ui-soft);border-color:var(--mf-border-strong);box-shadow:none}
+#app-shell .brand-symbol img{width:26px;height:26px}
+#app-shell .brand-lockup strong{font-size:1rem;letter-spacing:-.035em;color:var(--mf-ui-ink)}
+#app-shell .brand-lockup small{font-size:.53rem;letter-spacing:.14em;color:var(--mf-ui-muted)}
+#app-shell .top-search{height:40px;max-width:390px;border-radius:12px;border-color:var(--mf-ui-line);background:var(--mf-ui-surface-2);color:var(--mf-ui-muted)}
+#app-shell .top-search input{color:var(--mf-ui-ink)}
+#app-shell .top-search input::placeholder{color:var(--mf-ui-muted)}
+#app-shell .topbar-actions{gap:9px}
+#app-shell .online-badge{padding:7px 10px;border:1px solid var(--mf-ui-line);border-radius:99px;background:var(--mf-ui-surface-2);font-size:.55rem;color:var(--mf-ui-muted)}
+#app-shell .icon-button{width:38px;height:38px;border-radius:12px;border-color:var(--mf-ui-line);background:var(--mf-ui-surface-2);color:var(--mf-ui-ink)}
+#app-shell .top-avatar{width:39px;height:39px;border-radius:50%;border:2px solid var(--mf-accent);background:var(--mf-accent-soft)}
+#app-shell .app-layout{width:min(1380px,100% - 40px);margin:22px auto 0;grid-template-columns:218px minmax(0,1fr) 205px;gap:22px}
+#app-shell .sidebar{top:88px}
+#app-shell .sidebar-left{gap:14px}
+#app-shell .sidebar-user-card,#app-shell .sigil-cabinet,#app-shell .sidebar-note,#app-shell .server-card,#app-shell .right-quote{
+  border:1px solid var(--mf-ui-line);border-radius:var(--mf-ui-radius);background:var(--mf-ui-surface);box-shadow:var(--mf-ui-shadow)
+}
+#app-shell .sidebar-user-card{padding:17px 14px 14px}
+#app-shell .sidebar-user-glow{height:75px;background:linear-gradient(120deg,var(--mf-accent-soft),transparent)}
+#app-shell .sidebar-user-card strong{color:var(--mf-ui-ink)}
+#app-shell .sidebar-user-card small{color:var(--mf-ui-muted)}
+#app-shell .profile-avatar{border-radius:50%;border:2px solid var(--mf-accent);background:var(--mf-accent-soft);box-shadow:0 0 0 4px var(--mf-accent-soft)}
+#app-shell .avatar-large{width:68px;height:68px}
+#app-shell .profile-shortcut{border-radius:10px;border:1px solid var(--mf-border-strong);background:var(--mf-accent-soft);color:var(--mf-ui-ink)}
+#app-shell .sigil-cabinet{padding:13px}
+#app-shell .sigil-cabinet-head,#app-shell .sigil-cabinet-foot{color:var(--mf-ui-muted)}
+#app-shell .sigil-token{border-radius:10px;background:var(--mf-ui-surface-2);border:1px solid var(--mf-ui-line)}
+#app-shell .main-nav{gap:4px}
+#app-shell .nav-label{color:var(--mf-ui-muted);font-size:.58rem;letter-spacing:.15em}
+#app-shell .nav-link{min-height:39px;padding:8px 10px;border-radius:10px;color:var(--mf-ui-muted);font-weight:650}
+#app-shell .nav-link:hover{background:var(--mf-ui-surface-2);color:var(--mf-ui-ink)}
+#app-shell .nav-link.active{background:var(--mf-accent-soft);color:var(--mf-ui-ink);box-shadow:inset 3px 0 var(--mf-accent),inset 0 0 0 1px var(--mf-border-strong)}
+#app-shell .nav-icon{color:var(--mf-accent)}
+#app-shell .sidebar-note{padding:14px;color:var(--mf-ui-muted)}
+#app-shell .sidebar-note strong{color:var(--mf-ui-ink)}
+#app-shell .sidebar-note p{font-size:.7rem;line-height:1.55}
+#app-shell .logout-button{color:var(--mf-ui-muted)}
+#app-shell .content-area{min-width:0;padding-bottom:100px}
+#app-shell .view{padding-bottom:30px}
+#app-shell .view-enter{animation:mf-reference-enter .22s ease both}
+@keyframes mf-reference-enter{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+#app-shell .page-intro{margin:4px 0 19px;padding:0 2px}
+#app-shell .page-intro h1{margin:5px 0 6px;color:var(--mf-ui-ink);font-size:clamp(1.55rem,2.8vw,2.15rem);letter-spacing:-.045em;background:none;-webkit-text-fill-color:currentColor}
+#app-shell .page-intro p{margin:0;color:var(--mf-ui-muted);font-size:.83rem;line-height:1.55}
+#app-shell .section-kicker{color:var(--mf-accent)!important;font-size:.59rem;letter-spacing:.14em}
+#app-shell .section-title-row{margin:20px 0 11px;align-items:center}
+#app-shell .section-title-row h2{margin:3px 0;color:var(--mf-ui-ink);font-size:1.05rem;letter-spacing:-.025em}
+#app-shell .muted-copy,#app-shell .page-intro p{color:var(--mf-ui-muted)}
+#app-shell .welcome-banner{
+  min-height:178px;padding:23px 25px;border:1px solid var(--mf-border-strong);border-radius:19px;
+  background:linear-gradient(105deg,rgba(14,25,33,.9),rgba(17,31,40,.68)),var(--selected-wallpaper,var(--mf-current-wallpaper)) center/cover;
+  box-shadow:var(--mf-ui-shadow);overflow:hidden
+}
+#app-shell .welcome-copy{max-width:75%}
+#app-shell .welcome-copy h1{font-size:clamp(1.45rem,3vw,2.3rem);line-height:1.14;letter-spacing:-.045em}
+#app-shell .welcome-copy h1 em{color:var(--mf-accent);background:none;-webkit-text-fill-color:var(--mf-accent)}
+#app-shell .welcome-copy p{color:rgba(255,255,255,.84);font-size:.78rem}
+#app-shell .welcome-emblem{width:94px;height:94px;border:1px solid rgba(255,255,255,.23);background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+#app-shell .welcome-emblem img{width:62px;height:62px;object-fit:contain}
+#app-shell .banner-decoration{color:var(--mf-accent)}
+#app-shell .feed-grid{grid-template-columns:minmax(0,1fr) 245px;gap:16px;margin-top:16px}
+#app-shell .feed-main,#app-shell .feed-aside{min-width:0}
+#app-shell .story-rail-card,#app-shell .composer-card,#app-shell .post-card,#app-shell .side-card,
+#app-shell .profile-hero-card,#app-shell .profile-edit-card,#app-shell .conversation-panel,#app-shell .chat-panel,
+#app-shell .kwami-chat-card,#app-shell .story-compose-card,#app-shell .video-compose-card,#app-shell .event-compose-card,
+#app-shell .holder-card,#app-shell .curiosity-card,#app-shell .curiosity-status-card,#app-shell .game-arena,
+#app-shell .leaderboard-card,#app-shell .online-games-card,#app-shell .online-room-browser,#app-shell .online-create-panel,
+#app-shell .follow-requests-section,#app-shell .notifications-list .notification-item,#app-shell .holders-directory{
+  border:1px solid var(--mf-ui-line);border-radius:var(--mf-ui-radius);background:var(--mf-ui-surface);box-shadow:var(--mf-ui-shadow)
+}
+#app-shell .story-rail-card,#app-shell .composer-card,#app-shell .post-card,#app-shell .side-card,#app-shell .profile-edit-card,
+#app-shell .conversation-panel,#app-shell .chat-panel,#app-shell .kwami-chat-card,#app-shell .story-compose-card,
+#app-shell .video-compose-card,#app-shell .event-compose-card,#app-shell .holders-directory{padding:15px}
+#app-shell .story-rail{gap:11px;min-height:92px}
+#app-shell .story-rail-empty{color:var(--mf-ui-muted)}
+#app-shell .home-shortcuts{gap:9px;margin:13px 0}
+#app-shell .home-shortcuts button{border:1px solid var(--mf-ui-line);border-radius:13px;background:var(--mf-ui-surface);color:var(--mf-ui-ink);box-shadow:none}
+#app-shell .home-shortcuts button>span{color:var(--mf-accent);background:var(--mf-accent-soft);border-radius:10px}
+#app-shell .home-shortcuts small{color:var(--mf-ui-muted)}
+#app-shell .composer-card{margin:13px 0}
+#app-shell .composer-top strong{color:var(--mf-ui-ink)}
+#app-shell .composer-top small,#app-shell .composer-footer span{color:var(--mf-ui-muted)}
+#app-shell .field>span,#app-shell .profile-form .field>span{color:var(--mf-ui-ink)}
+#app-shell input,#app-shell textarea,#app-shell select{
+  color:var(--mf-ui-ink);background:var(--mf-ui-surface-2);border:1px solid var(--mf-ui-line);border-radius:11px;outline:none
+}
+#app-shell input::placeholder,#app-shell textarea::placeholder{color:var(--mf-ui-muted)}
+#app-shell input:focus,#app-shell textarea:focus,#app-shell select:focus{border-color:var(--mf-accent);box-shadow:0 0 0 3px var(--mf-accent-soft)}
+#app-shell .button-primary{min-height:40px;padding:10px 15px;border:1px solid var(--mf-border-strong);border-radius:11px;background:linear-gradient(120deg,var(--mf-accent-deep),var(--mf-accent));color:#fff;box-shadow:0 6px 16px var(--mf-accent-glow);font-size:.77rem}
+#app-shell .button-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#app-shell .soft-button,#app-shell .profile-shortcut,#app-shell .post-owner-controls button{
+  min-height:35px;padding:8px 11px;border:1px solid var(--mf-ui-line);border-radius:10px;background:var(--mf-ui-surface-2);color:var(--mf-ui-ink);font-size:.72rem;font-weight:700
+}
+#app-shell .soft-button:hover,#app-shell .post-action:hover{border-color:var(--mf-border-strong);background:var(--mf-accent-soft)}
+#app-shell .file-chip{border-radius:10px;border:1px solid var(--mf-border-strong);background:var(--mf-accent-soft);color:var(--mf-ui-ink)}
+#app-shell .shield-note{border-radius:11px;background:var(--mf-ui-surface-2);border:1px solid var(--mf-ui-line)}
+#app-shell .shield-note strong{color:var(--mf-ui-ink)}
+#app-shell .shield-note small{color:var(--mf-ui-muted)}
+#app-shell .post-card{margin-bottom:12px;padding:15px}
+#app-shell .post-head{gap:10px}
+#app-shell .post-avatar{width:42px;height:42px;border-radius:50%;border:2px solid var(--mf-border-strong);background:var(--mf-accent-soft);color:var(--mf-ui-ink)}
+#app-shell .post-author strong{color:var(--mf-ui-ink);font-size:.8rem}
+#app-shell .post-author small{color:var(--mf-ui-muted);font-size:.64rem}
+#app-shell .post-body{color:var(--mf-ui-ink);font-size:.86rem;line-height:1.65}
+#app-shell .post-media-image,#app-shell .post-media-video{border-radius:13px;max-height:620px}
+#app-shell .post-stats{color:var(--mf-ui-muted);font-size:.66rem}
+#app-shell .post-actions{gap:6px;border-top:1px solid var(--mf-ui-line)}
+#app-shell .post-action{border:1px solid transparent;border-radius:9px;background:var(--mf-ui-surface-2);color:var(--mf-ui-muted);font-size:.69rem}
+#app-shell .post-action.liked{color:var(--mf-accent);background:var(--mf-accent-soft)}
+#app-shell .post-comments{border-top:1px solid var(--mf-ui-line)}
+#app-shell .comment-form input{background:var(--mf-ui-surface-2)}
+#app-shell .side-card-heading h3,#app-shell .community-card h3{color:var(--mf-ui-ink)}
+#app-shell .side-card p,#app-shell .community-card p{color:var(--mf-ui-muted)}
+#app-shell .suggestion-item{border-bottom:1px solid var(--mf-ui-line)}
+#app-shell .suggestion-info strong{color:var(--mf-ui-ink)}
+#app-shell .suggestion-info small{color:var(--mf-ui-muted)}
+#app-shell .side-link,#app-shell .text-link{color:var(--mf-accent)}
+#app-shell .large-search{padding:5px;border:1px solid var(--mf-ui-line);border-radius:13px;background:var(--mf-ui-surface)}
+#app-shell .large-search input{background:transparent;border:0;box-shadow:none}
+#app-shell .people-grid{gap:11px}
+#app-shell .person-card,#app-shell .friend-card{border:1px solid var(--mf-ui-line);border-radius:15px;background:var(--mf-ui-surface);box-shadow:var(--mf-ui-shadow);color:var(--mf-ui-ink)}
+#app-shell .person-card-top strong,#app-shell .person-card h3{color:var(--mf-ui-ink)}
+#app-shell .person-card small,#app-shell .person-miraculous{color:var(--mf-ui-muted)}
+#app-shell .person-card-actions button{border-radius:9px}
+#app-shell .holders-directory{padding:15px;margin-top:18px}
+#app-shell .holder-card{padding:12px;border-radius:13px;background:var(--mf-ui-surface-2);box-shadow:none}
+#app-shell .holder-sigil{border-radius:12px;background:var(--mf-accent-soft);border:1px solid var(--mf-border-strong)}
+#app-shell .holder-card strong{color:var(--mf-ui-ink)}
+#app-shell .holder-card small{color:var(--mf-ui-muted)}
+#app-shell .messages-layout{grid-template-columns:minmax(220px,.72fr) minmax(0,1.35fr);gap:12px;min-height:580px}
+#app-shell .conversation-panel{padding:12px;display:flex;flex-direction:column;min-height:570px}
+#app-shell .conversation-panel-head{padding:2px 3px 12px;border-bottom:1px solid var(--mf-ui-line)}
+#app-shell .conversation-panel-head h2{color:var(--mf-ui-ink)}
+#app-shell .conversation-item{width:100%;min-height:72px;margin:5px 0;padding:10px;border:1px solid transparent;border-radius:12px;background:var(--mf-ui-surface-2);color:var(--mf-ui-ink);text-align:left}
+#app-shell .conversation-item.active,#app-shell .conversation-item:hover{border-color:var(--mf-border-strong);background:var(--mf-accent-soft)}
+#app-shell .conversation-item .post-avatar{width:43px;height:43px;flex:none}
+#app-shell .conversation-meta strong{color:var(--mf-ui-ink);font-size:.78rem}
+#app-shell .conversation-meta small{color:var(--mf-ui-muted);font-size:.66rem}
+#app-shell .chat-panel{padding:0;overflow:hidden;min-height:570px;display:flex;flex-direction:column}
+#app-shell .chat-empty{margin:auto;padding:30px;color:var(--mf-ui-muted)}
+#app-shell .chat-empty h2{color:var(--mf-ui-ink)}
+#app-shell .chat-head{min-height:68px;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--mf-ui-line);background:var(--mf-accent-soft)}
+#app-shell .chat-head .post-avatar{width:42px;height:42px;flex:none}
+#app-shell .chat-head strong{display:block;color:var(--mf-ui-ink);font-size:.83rem}
+#app-shell .chat-head small{display:block;color:var(--mf-ui-muted);font-size:.63rem;line-height:1.4}
+#app-shell .chat-messages{flex:1;min-height:350px;max-height:calc(100dvh - 260px);overflow:auto;padding:18px 14px;background:var(--mf-ui-surface-2)}
+#app-shell .chat-message{max-width:min(82%,430px);margin:8px 0;padding:10px 13px;border:1px solid var(--mf-ui-line);border-radius:15px 15px 15px 4px;background:var(--mf-ui-surface);color:var(--mf-ui-ink);box-shadow:0 3px 9px rgba(0,0,0,.04)}
+#app-shell .chat-message.mine{margin-left:auto;border-color:var(--mf-border-strong);border-radius:15px 15px 4px 15px;background:var(--mf-accent-soft)}
+#app-shell .chat-message p{font-size:.83rem;line-height:1.55}
+#app-shell .chat-message time{color:var(--mf-ui-muted);font-size:.58rem}
+#app-shell .chat-form{display:flex;gap:8px;padding:11px;border-top:1px solid var(--mf-ui-line);background:var(--mf-ui-surface)}
+#app-shell .chat-form input{flex:1;min-width:0;min-height:42px;padding:10px 12px}
+#app-shell .chat-form button{border:0;border-radius:10px;background:var(--mf-accent);color:white;padding:0 17px;font-weight:800}
+#app-shell .chat-back-button{display:none}
+#app-shell .chat-attachment-row{padding:8px 12px 0;background:var(--mf-ui-surface)}
+#app-shell .friend-lock-note{margin:12px;border-radius:12px;background:var(--mf-accent-soft);color:var(--mf-ui-ink)}
+#app-shell .profile-hero-card{position:relative;padding:0;overflow:hidden}
+#app-shell .profile-cover-art{
+  height:172px;position:relative;overflow:hidden;border:0;border-radius:0;
+  background-image:linear-gradient(100deg,rgba(8,18,27,.18),rgba(8,18,27,.52)),var(--mf-current-wallpaper,none);
+  background-size:cover,cover;background-position:center,center 44%;
+}
+#app-shell .profile-cover-art:not(.has-banner-media)::before{content:"";position:absolute;inset:0;background-image:var(--mf-current-symbol,none);background-repeat:no-repeat;background-position:88% 48%;background-size:105px;opacity:.25;filter:drop-shadow(0 8px 22px rgba(0,0,0,.28));pointer-events:none}
+#app-shell .profile-cover-art>span{position:relative;z-index:1;color:rgba(255,255,255,.75)}
+#app-shell .profile-cover-art.has-banner-media{background-image:none}
+#app-shell .profile-banner-image,#app-shell .profile-banner-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#app-shell .profile-cover-art.has-banner-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,18,.45),transparent 65%);pointer-events:none}
+#app-shell .profile-hero-content{position:relative;display:flex;align-items:flex-end;gap:15px;padding:0 20px 14px;margin-top:-42px}
+#app-shell .profile-avatar.avatar-profile{width:92px;height:92px;flex:none;border:4px solid var(--mf-ui-surface);box-shadow:0 0 0 2px var(--mf-accent),0 5px 18px rgba(0,0,0,.2);background:var(--mf-accent-soft);font-size:1.45rem}
+#app-shell .profile-heading{min-width:0;padding-bottom:3px}
+#app-shell .profile-heading h2{margin:0 0 3px;color:var(--mf-ui-ink);font-size:1.25rem;letter-spacing:-.03em;overflow-wrap:anywhere}
+#app-shell .profile-heading>span:not(.official-account-badge){color:var(--mf-ui-muted);font-size:.7rem}
+#app-shell .profile-heading p{margin:7px 0 0;color:var(--mf-ui-muted);font-size:.77rem;line-height:1.5}
+#app-shell .profile-labels{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+#app-shell .profile-stats{margin:0 15px 14px;padding:11px 8px;border-top:1px solid var(--mf-ui-line);border-radius:12px;background:var(--mf-ui-surface-2)}
+#app-shell .profile-stats>div{display:grid;gap:2px;text-align:center}
+#app-shell .profile-stats strong{color:var(--mf-ui-ink);font-size:1rem}
+#app-shell .profile-stats span{color:var(--mf-ui-muted);font-size:.64rem}
+#app-shell .edit-profile-button{position:relative;display:block;z-index:3;margin:0 16px 12px auto;min-height:37px;padding:8px 13px;border:1px solid var(--mf-border-strong);border-radius:10px;background:var(--mf-accent);color:#fff;font-weight:850;font-size:.72rem;box-shadow:0 5px 15px var(--mf-accent-glow)}
+#app-shell .edit-profile-button:focus-visible,#app-shell button:focus-visible{outline:3px solid var(--mf-accent);outline-offset:2px}
+#app-shell .profile-miraculous-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0 8px;padding:12px 14px;border:1px solid var(--mf-ui-line);border-radius:13px;background:var(--mf-ui-surface)}
+#app-shell .profile-miraculous-row strong{display:block;margin-top:4px;color:var(--mf-ui-ink)}
+#app-shell .miraculous-gallery{border:1px solid var(--mf-border-strong);border-radius:15px;overflow:hidden;background:var(--mf-accent-soft)}
+#app-shell .miraculous-gallery-wallpaper{opacity:.78}
+#app-shell .miraculous-gallery-decor{filter:drop-shadow(0 8px 18px rgba(0,0,0,.2))}
+#app-shell .profile-editor-panel{margin-top:14px;border-color:var(--mf-border-strong);animation:mf-reference-enter .22s ease both}
+#app-shell .profile-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+#app-shell .profile-editor-heading h2{margin:3px 0;color:var(--mf-ui-ink);font-size:1.05rem}
+#app-shell .profile-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+#app-shell .profile-form .field:nth-child(2){grid-column:1/-1}
+#app-shell .profile-form .field input{min-height:43px}
+#app-shell .profile-form .field small{color:var(--mf-ui-muted);font-size:.65rem;line-height:1.45}
+#app-shell .profile-form button[type=submit]{grid-column:1/-1;justify-self:start;min-width:170px}
+#app-shell .profile-backup-actions{margin-top:16px;padding-top:14px;border-top:1px solid var(--mf-ui-line)}
+#app-shell .profile-backup-actions h3{color:var(--mf-ui-ink);font-size:.85rem}
+#app-shell .profile-backup-actions p{color:var(--mf-ui-muted);font-size:.72rem}
+#app-shell .notifications-list{display:grid;gap:8px}
+#app-shell .notification-item{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--mf-ui-line);border-radius:13px;background:var(--mf-ui-surface);color:var(--mf-ui-ink)}
+#app-shell .notification-icon{background:var(--mf-accent-soft);color:var(--mf-accent);border-radius:50%}
+#app-shell .notification-copy p{color:var(--mf-ui-ink);font-size:.77rem}
+#app-shell .notification-copy small{color:var(--mf-ui-muted)}
+#app-shell .follow-requests-section{padding:14px;margin:12px 0}
+#app-shell .story-compose-card,#app-shell .video-compose-card,#app-shell .event-compose-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.7fr);gap:16px;margin:12px 0}
+#app-shell .media-publish-form,#app-shell .event-form{display:grid;gap:12px}
+#app-shell .story-upload-preview{min-height:180px;border:1px dashed var(--mf-border-strong);border-radius:13px;background:var(--mf-accent-soft);color:var(--mf-ui-muted)}
+#app-shell .story-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+#app-shell .story-card{border-radius:15px;overflow:hidden;border:1px solid var(--mf-ui-line);background:var(--mf-ui-surface);box-shadow:var(--mf-ui-shadow)}
+#app-shell .event-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px}
+#app-shell .event-card{border:1px solid var(--mf-ui-line);border-radius:14px;background:var(--mf-ui-surface);color:var(--mf-ui-ink)}
+#app-shell .kwami-stage{border:1px solid var(--mf-border-strong);border-radius:18px;background:linear-gradient(130deg,var(--mf-accent-soft),var(--mf-ui-surface));padding:17px}
+#app-shell .kwami-stage h2{color:var(--mf-ui-ink)}
+#app-shell .kwami-stage p{color:var(--mf-ui-muted)}
+#app-shell .kwami-orbit{background:var(--mf-accent-soft)}
+#app-shell .kwami-chat-card{margin-top:13px}
+#app-shell .kwami-chat-list{background:var(--mf-ui-surface-2);border-radius:12px;padding:12px}
+#app-shell .kwami-chat-line{max-width:86%;border-radius:14px;background:var(--mf-ui-surface-3);color:var(--mf-ui-ink)}
+#app-shell .kwami-chat-line.mine{background:var(--mf-accent-soft);border:1px solid var(--mf-border-strong)}
+#app-shell .kwami-chat-form{display:flex;gap:8px;margin-top:10px}
+#app-shell .kwami-chat-form input{flex:1;min-width:0}
+#app-shell .curiosities-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#app-shell .curiosity-card{padding:15px}
+#app-shell .curiosity-card h2{color:var(--mf-ui-ink);font-size:.9rem}
+#app-shell .curiosity-card p,#app-shell .curiosity-card small{color:var(--mf-ui-muted);font-size:.72rem;line-height:1.55}
+#app-shell .game-mode-switch{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#app-shell .game-mode-switch button{border:1px solid var(--mf-ui-line);border-radius:10px;background:var(--mf-ui-surface);color:var(--mf-ui-muted);padding:9px 12px}
+#app-shell .game-mode-switch button.active{background:var(--mf-accent-soft);border-color:var(--mf-border-strong);color:var(--mf-ui-ink)}
+#app-shell .game-selector{gap:10px}
+#app-shell .game-card{border:1px solid var(--mf-ui-line);border-radius:14px;background:var(--mf-ui-surface);color:var(--mf-ui-ink)}
+#app-shell .game-card.active{border-color:var(--mf-accent);background:var(--mf-accent-soft)}
+#app-shell .game-arena{padding:15px}
+#app-shell .game-arena-head h2{color:var(--mf-ui-ink)}
+#app-shell .online-games-heading h2,#app-shell .online-create-panel h3,#app-shell .online-room-browser h3{color:var(--mf-ui-ink)}
+#app-shell .online-games-heading p{color:var(--mf-ui-muted)}
+#app-shell .online-catalog .online-game-card{border:1px solid var(--mf-ui-line);border-radius:13px;background:var(--mf-ui-surface-2)}
+#app-shell .desktop-app-dock{border:1px solid var(--mf-ui-line);border-radius:17px;background:var(--mf-ui-header);box-shadow:var(--mf-ui-shadow);backdrop-filter:blur(18px)}
+#app-shell .desktop-app-dock button,#app-shell .desktop-app-dock a{color:var(--mf-ui-muted)}
+#app-shell .desktop-app-dock button.active,#app-shell .desktop-app-dock button:hover{color:var(--mf-accent);background:var(--mf-accent-soft)}
+#app-shell .server-card{padding:13px}
+#app-shell .server-card strong{color:var(--mf-ui-ink)}
+#app-shell .server-card span,#app-shell .right-quote p,#app-shell .right-quote small{color:var(--mf-ui-muted)}
+#app-shell .right-quote{padding:15px}
+#app-shell .mobile-nav{border:1px solid var(--mf-ui-line);border-radius:17px;background:var(--mf-ui-header);box-shadow:0 12px 32px rgba(0,0,0,.2);backdrop-filter:blur(18px)}
+#app-shell .mobile-nav>button{color:var(--mf-ui-muted)}
+#app-shell .mobile-nav>button span{color:var(--mf-accent)}
+#app-shell .mobile-nav>button.active{border:1px solid var(--mf-border-strong);border-radius:12px;background:var(--mf-accent-soft);color:var(--mf-ui-ink);box-shadow:none}
+#app-shell .mobile-more-menu{border:1px solid var(--mf-ui-line);background:var(--mf-ui-header);backdrop-filter:blur(18px)}
+#app-shell .mobile-more-menu button{border-color:var(--mf-ui-line);background:var(--mf-ui-surface-2);color:var(--mf-ui-ink)}
+#app-shell .miraculous-call-overlay{background:rgba(6,12,18,.94);backdrop-filter:blur(16px)}
+#app-shell .miraculous-call-card{max-width:620px;border:1px solid var(--mf-border-strong);border-radius:22px;background:linear-gradient(145deg,var(--mf-ui-surface),#111d26);box-shadow:0 28px 90px rgba(0,0,0,.48)}
+#app-shell .miraculous-call-card h2{color:#fff}
+#app-shell .miraculous-call-card p{color:#c4d3da}
+#app-shell .call-end-button{border-radius:99px}
+#app-shell .empty-state,#app-shell .loading-card{border:1px dashed var(--mf-ui-line);border-radius:13px;background:var(--mf-ui-surface-2);color:var(--mf-ui-muted)}
+#app-shell .connection-offline-banner{border-color:#c18b45;background:#342a1c;color:#fff}
+#app-shell .mf-theme-toggle{border-color:var(--mf-ui-line);background:var(--mf-ui-surface-2);color:var(--mf-ui-ink)}
+
+/* Modo claro mantém a família de cor da joia e apenas clareia superfícies. */
+html[data-theme="light"] #app-shell .topbar{box-shadow:0 4px 20px rgba(38,67,74,.08)}
+html[data-theme="light"] #app-shell .welcome-banner{box-shadow:var(--mf-ui-shadow)}
+html[data-theme="light"] #app-shell .welcome-copy h1{color:#fff}
+html[data-theme="light"] #app-shell .welcome-copy h1 em{-webkit-text-fill-color:var(--mf-accent)}
+html[data-theme="light"] #app-shell .welcome-copy p{color:rgba(255,255,255,.9)}
+html[data-theme="light"] #app-shell .profile-cover-art{background-blend-mode:normal,normal}
+html[data-theme="light"] #app-shell .edit-profile-button{color:var(--mf-accent-deep)}
+html[data-theme="light"] #app-shell .profile-avatar.avatar-profile{border-color:#fff}
+html[data-theme="light"] #app-shell .miraculous-call-card{background:linear-gradient(145deg,#243a45,#101d26)}
+html[data-theme="light"] #app-shell .post-menu-locked{color:var(--mf-accent)}
+
+@media(max-width:1100px){
+  #app-shell .app-layout{grid-template-columns:200px minmax(0,1fr);gap:16px;width:min(1060px,100% - 30px)}
+  #app-shell .sidebar-right{display:none}
+  #app-shell .feed-grid{grid-template-columns:minmax(0,1fr) 220px}
+}
+@media(max-width:780px){
+  #app-shell .topbar{height:60px;padding:0 10px;gap:8px}
+  #app-shell .brand-symbol{width:34px;height:34px;border-radius:11px}
+  #app-shell .brand-lockup strong{font-size:.9rem}
+  #app-shell .brand-lockup small{font-size:.44rem}
+  #app-shell .top-search{height:36px;min-width:0;flex:1;margin-left:2px}
+  #app-shell .top-search kbd,#app-shell .online-badge{display:none}
+  #app-shell .topbar-actions{gap:5px}
+  #app-shell .topbar-actions .icon-button,#app-shell .topbar-actions .top-avatar{width:34px;height:34px}
+  #app-shell .app-layout{display:block;width:100%;margin:0;padding:12px 11px calc(106px + env(safe-area-inset-bottom))}
+  #app-shell .sidebar-left,#app-shell .sidebar-right{display:none!important}
+  #app-shell .content-area{width:100%;min-height:calc(100dvh - 70px);padding:0}
+  #app-shell .view{padding-bottom:14px}
+  #app-shell .page-intro{margin:4px 1px 15px}
+  #app-shell .page-intro h1{font-size:1.55rem}
+  #app-shell .page-intro p{font-size:.75rem}
+  #app-shell .welcome-banner{min-height:160px;padding:17px 16px;border-radius:16px}
+  #app-shell .welcome-copy{max-width:calc(100% - 72px)}
+  #app-shell .welcome-copy h1{font-size:1.35rem}
+  #app-shell .welcome-copy p{font-size:.68rem}
+  #app-shell .welcome-emblem{width:68px;height:68px;right:14px}
+  #app-shell .welcome-emblem img{width:45px;height:45px}
+  #app-shell .feed-grid{display:block;margin-top:12px}
+  #app-shell .feed-aside{display:none}
+  #app-shell .story-rail-card,#app-shell .composer-card,#app-shell .post-card,#app-shell .side-card,
+  #app-shell .profile-edit-card,#app-shell .conversation-panel,#app-shell .chat-panel,#app-shell .kwami-chat-card,
+  #app-shell .story-compose-card,#app-shell .video-compose-card,#app-shell .event-compose-card,#app-shell .holders-directory{padding:12px;border-radius:14px}
+  #app-shell .home-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #app-shell .home-shortcuts button{min-width:0;padding:9px 5px}
+  #app-shell .home-shortcuts strong{font-size:.65rem}
+  #app-shell .home-shortcuts small{font-size:.55rem}
+  #app-shell .home-shortcuts button>span{width:29px;height:29px}
+  #app-shell .post-card{margin-bottom:10px}
+  #app-shell .messages-layout{display:block;min-height:0}
+  #app-shell .conversation-panel{min-height:0;margin-bottom:10px}
+  #app-shell .conversation-list{max-height:calc(100dvh - 230px);overflow:auto}
+  #app-shell .chat-panel{display:none;min-height:calc(100dvh - 148px)}
+  #app-shell .messages-layout:has(.chat-head) .chat-panel{display:flex}
+  #app-shell .messages-layout:has(.chat-head) .conversation-panel{display:none}
+  #app-shell .chat-back-button{display:grid;place-items:center;width:33px;height:33px;flex:none;border:1px solid var(--mf-border-strong);border-radius:50%;background:var(--mf-ui-surface);color:var(--mf-ui-ink);font-size:1.25rem}
+  #app-shell .chat-messages{min-height:45dvh;max-height:calc(100dvh - 255px)}
+  #app-shell .profile-cover-art{height:140px}
+  #app-shell .profile-hero-content{gap:10px;padding:0 12px 12px;margin-top:-34px;align-items:flex-end}
+  #app-shell .profile-avatar.avatar-profile{width:76px;height:76px}
+  #app-shell .profile-heading h2{font-size:1.02rem}
+  #app-shell .profile-heading p{font-size:.68rem;margin-top:4px}
+  #app-shell .edit-profile-button{margin:0 12px 10px auto;min-height:34px;padding:7px 10px;font-size:.65rem}
+  #app-shell .profile-stats{margin:0 10px 10px;padding:9px 5px}
+  #app-shell .profile-stats strong{font-size:.9rem}
+  #app-shell .profile-stats span{font-size:.57rem}
+  #app-shell .profile-miraculous-row{margin-top:12px;padding:10px}
+  #app-shell .profile-form{grid-template-columns:1fr}
+  #app-shell .profile-form .field:nth-child(2),#app-shell .profile-form button[type=submit]{grid-column:auto}
+  #app-shell .story-compose-card,#app-shell .video-compose-card,#app-shell .event-compose-card{grid-template-columns:1fr}
+  #app-shell .story-upload-preview{min-height:130px}
+  #app-shell .curiosities-grid{grid-template-columns:1fr}
+  #app-shell .people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #app-shell .story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #app-shell .profile-backup-actions button{margin:4px 4px 0 0}
+  #app-shell .mobile-nav{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;min-height:65px;padding:5px 6px;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+  #app-shell .mobile-nav>button{min-height:52px;border-radius:11px}
+  #app-shell .mobile-nav>button span{font-size:19px}
+  #app-shell .mobile-nav>button small{font-size:9px}
+  #app-shell .mobile-more-menu{bottom:calc(76px + env(safe-area-inset-bottom));right:0;width:min(300px,calc(100vw - 16px));grid-template-columns:repeat(2,minmax(0,1fr))}
+  #app-shell .connection-offline-banner{left:8px;right:8px;bottom:calc(82px + env(safe-area-inset-bottom));width:auto}
+}
+@media(max-width:390px){
+  #app-shell .topbar .brand-lockup small{display:none}
+  #app-shell .top-search{max-width:none}
+  #app-shell .topbar-actions .mf-theme-toggle{display:none}
+  #app-shell .profile-hero-content{align-items:center}
+  #app-shell .profile-heading{padding-bottom:0}
+  #app-shell .profile-heading p{max-width:190px}
+  #app-shell .people-grid{grid-template-columns:1fr}
+  #app-shell .welcome-copy h1{font-size:1.22rem}
+}
+@media(prefers-reduced-motion:reduce){#app-shell *,#app-shell *::before,#app-shell *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
